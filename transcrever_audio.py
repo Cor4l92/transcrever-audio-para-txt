@@ -2,6 +2,9 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, scrolledtext
 import threading
 import os
+import shutil
+import subprocess
+import sys
 
 # ──────────────────────────────────────────
 #  VERIFICAÇÃO DE DEPENDÊNCIAS
@@ -16,6 +19,9 @@ def verificar_dependencias():
         import torch
     except ImportError:
         faltando.append("torch")
+    # O Whisper usa o ffmpeg para abrir os áudios. Sem ele, o erro só apareceria no meio da transcrição.
+    if shutil.which("ffmpeg") is None:
+        faltando.append("ffmpeg (veja o README)")
     return faltando
 
 # ──────────────────────────────────────────
@@ -24,7 +30,7 @@ def verificar_dependencias():
 class AppTranscricao:
     def __init__(self, root):
         self.root = root
-        self.root.title("🎙️ Transcritor de Áudio - Sandro")
+        self.root.title("🎙️ Transcritor de Áudio")
         self.root.geometry("650x580")
         self.root.resizable(False, False)
         self.root.configure(bg="#f0f4f8")
@@ -241,7 +247,10 @@ class AppTranscricao:
         if hasattr(self, "caminho_arquivo"):
             pasta = os.path.dirname(self.caminho_arquivo)
         if pasta and os.path.exists(pasta):
-            os.startfile(pasta)
+            if sys.platform == "win32":
+                os.startfile(pasta)
+            else:
+                subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", pasta])
         else:
             messagebox.showinfo("Pasta", "Selecione um arquivo primeiro.")
 

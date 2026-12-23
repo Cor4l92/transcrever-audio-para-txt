@@ -1,49 +1,47 @@
-# 🎙️ Transcrever Áudio para TXT
+# Transcrever áudio para texto
 
-Aplicativo com interface gráfica para transcrever arquivos de áudio em texto, utilizando o modelo **Whisper da OpenAI** — funciona 100% offline, sem enviar dados para a internet.
+Programa com janela simples que transforma áudio em texto **no próprio computador**. O áudio não é enviado para a internet.
 
-## 📋 O que faz
+![Janela do programa com um áudio transcrito](docs/tela.png)
 
-- Abre uma interface gráfica simples e intuitiva
-- Suporta os formatos: `.mp3`, `.wav`, `.m4a`, `.ogg`, `.flac`, `.mp4`, `.webm`
-- Transcreve o áudio em português automaticamente
-- Salva o resultado em um arquivo `.txt` na mesma pasta do áudio
-- Permite copiar o texto ou salvar em outro local
+## O que faz
 
-## ⚙️ Requisitos
+- Lê `.mp3`, `.wav`, `.m4a`, `.ogg`, `.flac`, `.mp4` e `.webm`.
+- Transcreve em português com o [Whisper](https://github.com/openai/whisper).
+- Salva o `.txt` na mesma pasta do áudio.
+- Permite copiar o texto, salvar em outro lugar e abrir a pasta.
 
-- Python 3.x instalado
-- Bibliotecas necessárias:
+## Instalar
+
+1. Python 3, com `tkinter` (já vem no instalador do Windows).
+2. **ffmpeg**, que abre os arquivos de áudio:
+   - Windows: `winget install Gyan.FFmpeg`
+   - Linux: `sudo apt install ffmpeg`
+   - Mac: `brew install ffmpeg`
+3. As bibliotecas. O download é grande e pode demorar:
 
 ```bash
-pip install openai-whisper torch
+git clone https://github.com/Cor4l92/transcrever-audio-para-txt.git
+cd transcrever-audio-para-txt
+pip install -r requirements.txt
 ```
 
-> ⚠️ A instalação do `torch` pode demorar alguns minutos pois é um arquivo grande.
+## Usar
 
-## 🚀 Como usar
-
-1. Instale as dependências acima
-2. Execute o script:
 ```bash
 python transcrever_audio.py
 ```
-3. Clique em **"Escolher Áudio"** e selecione o arquivo
-4. Escolha o modelo de transcrição:
-   - **base** → mais rápido
-   - **small** → equilibrado
-   - **medium** → mais preciso, porém mais lento
-5. Clique em **"Transcrever Agora"**
-6. O arquivo `.txt` será salvo automaticamente na mesma pasta do áudio
 
-## 🗂️ Arquivos
+Escolha o áudio, o modelo e clique em **Transcrever Agora**.
 
-| Arquivo | Descrição |
-|---|---|
-| `transcrever_audio.py` | Script principal com interface gráfica |
+| Modelo | Quando usar |
+| --- | --- |
+| Rápido (base) | Áudio curto e limpo |
+| Equilibrado (small) | Uso do dia a dia |
+| Preciso (medium) | Áudio longo ou com ruído. É o mais lento |
 
-## 💡 Observações
+Na primeira vez que usar cada modelo, o Whisper baixa o arquivo dele. Depois disso, funciona sem internet.
 
-- Na primeira execução, o modelo Whisper será baixado automaticamente
-- Arquivos de áudio longos podem demorar mais para transcrever
-- O modelo `medium` oferece melhor precisão para o português
+## Como funciona
+
+A transcrição roda em uma tarefa separada, para a janela não travar. Quando termina, o texto aparece na tela e é salvo sozinho.
